@@ -134,15 +134,16 @@ class ShellDriver(CommandMixin, Driver, CommandProtocol, FileTransferProtocol):
             )
 
             if index == 0:
-                if did_login and not did_silence_kernel:
-                    # Silence the kernel and wait for another prompt
-                    self.console.sendline("dmesg -n 1")
-                    did_silence_kernel = True
-                else:
-                    # we got a prompt. no need for any further action to
-                    # activate this driver.
-                    self._status = 1
-                    break
+                if did_login:
+                    if not did_silence_kernel:
+                        # Silence the kernel and wait for another prompt
+                        self.console.sendline("dmesg -n 1")
+                        did_silence_kernel = True
+                    else:
+                        # we got a prompt. no need for any further action to
+                        # activate this driver.
+                        self._status = 1
+                        break
 
             elif index == 1:
                 # we need to login
